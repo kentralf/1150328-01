@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>12星座介紹RPG - 星座冒險世界</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 導航欄 -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">⭐ 星座RPG</div>
+            <ul class="nav-links">
+                <li><a href="#home">首頁</a></li>
+                <li><a href="#game">遊戲模式</a></li>
+                <li><a href="#zodiac">星座介紹</a></li>
+                <li><a href="#compatibility">配對系統</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 首頁區段 -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>✨ 星座冒險世界 ✨</h1>
+                <p>探索12星座的神秘力量，開啟你的星座冒險之旅</p>
+                <p class="hero-subtitle">選擇你的星座，發現命運的所在</p>
+                <a href="#game" class="btn btn-primary">開始遊戲</a>
+                <a href="#zodiac" class="btn btn-secondary">查看星座</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- RPG遊戲區段 -->
+    <section id="game" class="game-mode">
+        <div class="container">
+            <h2>🎮 星座遊戲模式</h2>
+            <div class="game-subtitle">選擇你的星座身份，探索星座世界</div>
+            
+            <div class="game-modes">
+                <div class="game-card">
+                    <h3>🔮 我的星座</h3>
+                    <p>找出你真實的星座身份</p>
+                    <label for="birthdate">選擇你的出生日期：</label>
+                    <input type="date" id="birthdate" class="game-input">
+                    <button class="btn btn-primary" onclick="findMyZodiac()">查詢我的星座</button>
+                    <div id="zodiac-result" class="zodiac-result"></div>
+                </div>
+
+                <div class="game-card">
+                    <h3>💕 星座配對</h3>
+                    <p>檢查與另一個星座的兼容性</p>
+                    <select id="zodiac1" class="game-input" onchange="updateZodiacSelect()">
+                        <option value="">選擇你的星座</option>
+                    </select>
+                    <select id="zodiac2" class="game-input" onchange="updateZodiacSelect()">
+                        <option value="">選擇對方的星座</option>
+                    </select>
+                    <button class="btn btn-primary" onclick="checkCompatibility()">檢查配對</button>
+                    <div id="compatibility-result" class="compatibility-result"></div>
+                </div>
+
+                <div class="game-card">
+                    <h3>🎲 隨機星座</h3>
+                    <p>隨機選擇一個星座角色</p>
+                    <button class="btn btn-primary" onclick="randomZodiac()">隨機選擇</button>
+                    <div id="random-result" class="random-result"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 12星座區段 -->
+    <section id="zodiac" class="zodiac">
+        <div class="container">
+            <h2>🌟 12星座介紹</h2>
+            <div class="zodiac-subtitle">點擊星座卡片查看詳細信息</div>
+            <div class="zodiac-grid">
+                <div class="zodiac-card" style="--zodiac-color: #FF6B6B;">
+                    <div class="zodiac-icon">♈</div>
+                    <h3>牡羊座</h3>
+                    <p class="zodiac-date">3月21日 - 4月19日</p>
+                    <p class="zodiac-desc">熱情、勇敢、積極進取</p>
+                </div>
+                <div class="zodiac-card" style="--zodiac-color: #4ECDC4;">
+                    <div class="zodiac-icon">♉</div>
+                    <h3>金牛座</h3>
+                    <p class="zodiac-date">4月20日 - 5月20日</p>
+                    <p class="zodiac-desc">穩定、可靠、務實謹慎</p>
+                </div>
+                <div class="zodiac-card" style="--zodiac-color: #FFE66D;">
+                    <div class="zodiac-icon">♊</div>
+                    <h3>雙子座</h3>
+                    <p class="zodiac-date">5月21日 - 6月20日</p>
+                    <p class="zodiac-desc">靈活、聰慧、好奇心強</p>
+                </div>
+                <div class="zodiac-card" style="--zodiac-color: #A8E6CF;">
+                    <div class="zodiac-icon">♋</div>
+                    <h3>巨蟹座</h3>
+                    <p class="zodiac-date">6月21日 - 7月22日</p>
+                    <p class="zodiac-desc">溫柔、體貼、重視家庭</p>
+                </div>
+                <div class="zodiac-card" style="--zodiac-color: #FFB6B9;">
+                    <div class="zodiac-icon">♌</div>
+                    <h3>獅子座</h3>
+                    <p class="zodiac-date">7月23日 - 8月22日</p>
+                    <p class="zodiac-desc">高貴、自信、領導力強</p>
+                </div>
+                <div class="zodiac-card" style="--zodiac-color: #FFC993;">
+                    <div class="zodiac-icon">♍</div>
+                    <h3>處女座</h3>
+                    <p class="zodiac-date">8月23日 - 9月22日</p>
+                    <p class="zodiac-desc">細心、完美、分析力強</p>
+                </div>
+                <div class="zodiac-card" style="--zodiac-color: #FFD4E5;">
+                    <div class="zodiac-icon">♎</div>
+                    <h3>天秤座</h3>
+                    <p class="zodiac-date">9月23日 - 10月22日</p>
+                    <p class="zodiac-desc">優雅、平衡、善於溝通</p>
+                </div>
+                <div class="zodiac-card" style="--zodiac-color: #8FD3F4;">
+                    <div class="zodiac-icon">♏</div>
+                    <h3>天蠍座</h3>
+                    <p class="zodiac-date">10月23日 - 11月21日</p>
+                    <p class="zodiac-desc">神秘、深情、意志堅強</p>
+                </div>
+                <div class="zodiac-card" style="--zodiac-color: #D4F1F4;">
+                    <div class="zodiac-icon">♐</div>
+                    <h3>射手座</h3>
+                    <p class="zodiac-date">11月22日 - 12月21日</p>
+                    <p class="zodiac-desc">樂觀、冒險、熱愛自由</p>
+                </div>
+                <div class="zodiac-card" style="--zodiac-color: #E0BBE4;">
+                    <div class="zodiac-icon">♑</div>
+                    <h3>摩羯座</h3>
+                    <p class="zodiac-date">12月22日 - 1月19日</p>
+                    <p class="zodiac-desc">嚴謹、有責任感、持之以恆</p>
+                </div>
+                <div class="zodiac-card" style="--zodiac-color: #AAB8FE;">
+                    <div class="zodiac-icon">♒</div>
+                    <h3>水瓶座</h3>
+                    <p class="zodiac-date">1月20日 - 2月18日</p>
+                    <p class="zodiac-desc">創新、獨立、理想主義</p>
+                </div>
+                <div class="zodiac-card" style="--zodiac-color: #FCBAD3;">
+                    <div class="zodiac-icon">♓</div>
+                    <h3>雙魚座</h3>
+                    <p class="zodiac-date">2月19日 - 3月20日</p>
+                    <p class="zodiac-desc">敏感、富有同情心、夢想家</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 星座配對查詢區段 -->
+    <section id="compatibility" class="compatibility">
+        <div class="container">
+            <h2>💑 星座配對指南</h2>
+            <div class="compatibility-subtitle">發現你與其他星座的完美匹配度</div>
+            <div class="compatibility-chart">
+                <div id="compatibility-table" class="compatibility-table"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 聯絡區段 -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2>📧 聯絡我們</h2>
+            <p class="contact-text">喜歡這個星座RPG网站嗎？歡迎分享你的故事</p>
+            <div class="social-links">
+                <a href="#" class="social-btn">Facebook</a>
+                <a href="#" class="social-btn">Twitter</a>
+                <a href="#" class="social-btn">Instagram</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 頁尾 -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 星座RPG世界。版權所有。| 探索星座的無限奧秘</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
